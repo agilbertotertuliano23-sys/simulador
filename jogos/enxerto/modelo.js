@@ -2,7 +2,9 @@
 import * as T from 'three';
 
 export async function lerPecas(url) {
-  const b = await new Promise((ok, ruim) => { const l = new T.FileLoader(); l.setResponseType('arraybuffer'); l.load(url, ok, undefined, ruim); });
+  const abre = typeof DecompressionStream === 'function'; // baixa comprimido (menos da metade); navegador antigo usa o arquivo inteiro
+  let b = await new Promise((ok, ruim) => { const l = new T.FileLoader(); l.setResponseType('arraybuffer'); l.load(abre ? `${url}z` : url, ok, undefined, ruim); });
+  if (abre && new DataView(b).getUint16(0) === 0x1f8b) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const n = new DataView(b).getUint32(0, true), ind = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, geos = {};
   for (const [nome, p] of Object.entries(ind.pecas)) {
     const g = new T.BufferGeometry(), at = (k, C, t, norm) => g.setAttribute(k, new T.BufferAttribute(new C(b, o + p[k === 'position' ? 'pos' : k === 'normal' ? 'nor' : k], p.n * t), t, norm));
