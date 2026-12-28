@@ -1,0 +1,17 @@
+# Servidor: tipos dos modelos 3D, compressão e cache. Código sempre confere se mudou; modelo e imagem ficam um dia.
+AddType model/gltf-binary .glb
+AddType application/octet-stream .bin
+AddType text/javascript .js .mjs
+AddType image/webp .webp
+Options -Indexes
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml model/gltf-binary application/octet-stream
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|js|mjs|css|json)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(glb|bin|webp|jpg|png|svg)$">
+Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+</IfModule>

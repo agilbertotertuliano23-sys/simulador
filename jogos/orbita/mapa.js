@@ -1,0 +1,8 @@
+// Radar: rochas e portais ao redor, com a nave sempre apontada para cima.
+import { PORTAIS } from './percurso.js';
+export function mapa(x, d, w, h, jogo) {
+  const R = w / 2, e = R / 520; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.save(); x.beginPath(); x.arc(R, R, R - 2, 0, 7); x.fillStyle = 'rgba(5,8,16,.68)'; x.fill(); x.clip(); x.strokeStyle = 'rgba(140,170,220,.28)'; x.lineWidth = 1; for (const r of [0.33, 0.66]) { x.beginPath(); x.arc(R, h * 0.62, R * r * 1.3, 0, 7); x.stroke(); }
+  x.translate(R, h * 0.62); x.rotate(-d.rumo); const p0 = d.pos; for (let k = -2; k <= 2; k++) for (const o of jogo.cinturao.perto(p0.z + k * 160)) { if (!o.vivo || Math.abs(o.y - p0.y) > 130 + o.r) continue; const a = (o.x - p0.x) * e, b = (o.z - p0.z) * e; if (a * a + b * b > R * R * 2.4) continue; x.beginPath(); x.arc(a, b, Math.max(1.2, o.r * e), 0, 7); x.fillStyle = `rgba(196,184,168,${Math.abs(o.y - p0.y) < 40 + o.r ? 0.85 : 0.3})`; x.fill(); }
+  PORTAIS.forEach((p, i) => { if (i < d.prox || i > d.prox + 2) return; let a = (p.x - p0.x) * e, b = (p.z - p0.z) * e; const l = Math.hypot(a, b), m = R * 0.86; if (l > m && i === d.prox) { a *= m / l; b *= m / l; } x.beginPath(); x.arc(a, b, i === d.prox ? 6 : 3.4, 0, 7); x.fillStyle = i === d.prox ? '#ff9a3c' : 'rgba(255,255,255,.6)'; x.fill(); }); x.restore();
+  x.beginPath(); x.moveTo(R, h * 0.62 - 10); x.lineTo(R + 7, h * 0.62 + 8); x.lineTo(R, h * 0.62 + 4); x.lineTo(R - 7, h * 0.62 + 8); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.beginPath(); x.arc(R, R, R - 2, 0, 7); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2; x.stroke();
+}

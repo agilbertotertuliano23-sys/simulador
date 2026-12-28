@@ -1,0 +1,38 @@
+/* Celular e tablet. As posições vêm de nucleo/disposicao.js em variáveis; aqui fica só a aparência. */
+#toque { display: none; } #toque .sonda { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0); }
+[data-toque] #toque { display: block; visibility: hidden; } [data-toque][data-estado=jogo] #toque { visibility: visible; }
+[data-toque] .jogo, [data-toque].jogo { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+#toque .area { position: fixed; z-index: 4; top: 30%; bottom: 0; touch-action: none; } #toque .area.esquerda { left: 0; width: 46%; } #toque .area.direita { right: 0; width: 54%; top: 16%; }
+
+/* alavanca */
+#toque .base { position: fixed; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border: 1.5px solid rgb(255 255 255 / .34); border-radius: 50%; background: rgb(8 10 14 / .26); }
+#toque .base.ativa { border-color: rgb(255 255 255 / .7); background: rgb(8 10 14 / .4); }
+#toque .pino { position: absolute; inset: 27%; border-radius: 50%; background: rgb(255 255 255 / .82); box-shadow: 0 2px 8px rgb(0 0 0 / .4); transition: transform .12s ease-out; } #toque .ativa .pino { background: var(--cor); transition: none; }
+#toque .base u { position: absolute; font-size: var(--l-miudo); line-height: 1; text-decoration: none; color: #fff; text-shadow: 0 1px 2px #000, 0 0 8px #000; white-space: nowrap; opacity: 0; transition: opacity .3s; } #toque .base .c { left: 50%; top: 9%; transform: translateX(-50%); } #toque .base .b { left: 50%; bottom: 9%; transform: translateX(-50%); } #toque .base .l { left: 50%; top: calc(100% + 1px); transform: translateX(-50%); display: none; }
+#toque.ensina .base u { animation: ensina 9s linear; } @keyframes ensina { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
+
+/* botões */
+#toque button { position: fixed; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 1px; padding: 0; border: 1.5px solid rgb(255 255 255 / .38); border-radius: 50%; background: rgb(8 10 14 / .46); color: #fff; touch-action: none; transition: transform .08s, background-color .12s; }
+#toque button svg, #pausar svg, .gestos svg { width: calc(var(--l-titulo) * 1.2); height: calc(var(--l-titulo) * 1.2); fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } #toque button span { font-size: var(--l-miudo); line-height: 1; font-weight: 600; letter-spacing: .005em; }
+#toque .principal { border-color: var(--cor); border-width: 2.5px; } #toque .principal svg { width: calc(var(--l-titulo) * 1.65); height: calc(var(--l-titulo) * 1.65); color: var(--cor); }
+#toque .aceso { border-color: var(--cor); color: var(--cor); background: rgb(8 10 14 / .62); } #toque button.ativo { transform: scale(.93); background: var(--cor); border-color: var(--cor); color: #0b0d10; } #toque .principal.ativo svg { color: #0b0d10; }
+#toque .apoio svg { width: 23px; height: 23px; } #toque .faixa { gap: 0; } #toque .faixa b { font-size: var(--l-texto); line-height: 1.1; } #toque .faixa svg { width: calc(var(--l-titulo) * 1.05); height: calc(var(--l-titulo) * 1.05); } #toque .faixa span { font-size: calc(var(--l-miudo) * .92); }
+
+/* mostradores */
+[data-toque] #hud .h-topo-e, [data-toque] #hud .h-topo-d { gap: 0; } [data-toque] #hud .h-topo-e { left: var(--topoE-x); top: var(--topoE-y); } [data-toque] #hud .h-topo-d { right: var(--topoD-d); top: var(--topoD-y); max-width: var(--topoD-w); }
+[data-toque] #hud :is(.h-topo-e, .h-topo-d) b { font-size: var(--l-titulo); white-space: nowrap; } [data-toque] #hud :is(.h-topo-e, .h-topo-d) span { font-size: var(--l-texto); line-height: 1.3; white-space: nowrap; } [data-toque] #hud small { font-size: var(--l-miudo); }
+[data-toque] #hud .h-mapa { left: var(--mapa-x); top: var(--mapa-y); bottom: auto; width: var(--mapa-w); }
+[data-toque] #hud :is(.h-casco, .h-baixo-e) { left: var(--barras-x); top: var(--barras-y); bottom: auto; line-height: 1.45; } [data-toque] #hud :is(.h-casco, .h-baixo-e, .m-elem) .barra { width: var(--barras-w); height: 6px; margin-top: 2px; } [data-toque] #hud .duas small { margin-top: 0; } [data-toque] #hud .h-baixo-e b { font-size: var(--l-titulo); }
+[data-toque] #hud .h-bussola { top: var(--guia-y); width: var(--guia-w); } [data-toque] #hud .h-seta { top: var(--guia-y); gap: .15rem; } [data-toque] #hud .h-seta i { width: 28px; height: 28px; } [data-toque] #hud .h-seta small { font-size: var(--l-texto); white-space: nowrap; }
+[data-toque] #hud .h-aviso { top: var(--aviso-y); width: var(--aviso-w); font-size: var(--l-aviso); line-height: 1.2; } [data-toque] #hud .h-ganho { top: var(--ganho-y); font-size: var(--l-ganho); } [data-toque] #hud .h-folego { bottom: var(--folego-b); } [data-toque] #hud .h-folego .barra { width: calc(var(--barras-w) * 1.5); } [data-toque][data-deitado='0'] #hud .extra { display: none; }
+[data-toque] #hud .h-baixo-d { right: var(--vel-d); top: var(--vel-y); bottom: auto; line-height: 1.25; } [data-toque] #hud .h-baixo-d span { font-size: var(--l-texto); white-space: nowrap; } [data-toque] #hud .h-baixo-d b { font-size: var(--l-numero); line-height: .95; } [data-toque] #hud .h-baixo-d > small { margin-left: .25rem; } [data-toque] .riscos { transform: scale(.66); transform-origin: 100% 50%; margin-block: 0; }
+[data-toque][data-placar=meio] #hud .h-baixo-d { right: auto; left: var(--vel-x); top: auto; bottom: var(--vel-b); transform: translateX(-50%); text-align: center; } [data-toque][data-placar=arco] #hud .h-baixo-d { top: auto; bottom: var(--vel-b); }
+[data-toque] #hud .h-feito { font-size: var(--l-miudo); line-height: 1.35; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } [data-toque][data-deitado='0'] #hud :is([data-h=f1], [data-h=f2]) { display: none; }
+
+/* pausa, menus e lista de gestos */
+#pausar svg { display: none; } [data-toque] #pausar { left: var(--pausa-x); top: var(--pausa-y); right: auto; border-radius: 50%; border-width: 1.5px; border-color: rgb(255 255 255 / .38); background: rgb(8 10 14 / .46); display: grid; place-content: center; } [data-toque] #pausar svg { display: block; stroke-width: 2.6; width: 22px; height: 22px; } [data-toque] #pausar span { display: none; }
+[data-toque]:is([data-estado=menu], [data-estado=fim], [data-estado=pausa], [data-estado=carga]) #pausar { display: none; } [data-toque] #dica { display: none; }
+.gestos, .so-toque { display: none; } [data-toque] .teclas { display: none; } [data-toque] .so-toque { display: inline-block; } [data-toque] .gestos { display: grid; gap: .55rem; margin: 1.5rem 0 0; } .gestos div { display: grid; grid-template-columns: 11.5rem 1fr; gap: .8rem; align-items: center; } .gestos dt { display: flex; align-items: center; gap: .6rem; } .gestos svg { flex: none; width: 24px; height: 24px; color: var(--cor); } .gestos b { font-weight: 600; } .gestos dd { color: var(--fraca); }
+[data-toque] .miolo { padding: calc(1.25rem + env(safe-area-inset-top, 0px)) calc(1.25rem + env(safe-area-inset-right, 0px)) calc(1.5rem + env(safe-area-inset-bottom, 0px)) calc(1.25rem + env(safe-area-inset-left, 0px)); } [data-toque] .opcoes button { min-height: 44px; }
+@media (max-width: 30rem) { [data-toque] .acoes button { flex: 1 1 100%; } .gestos div { grid-template-columns: 9.8rem 1fr; } .miolo h1 { font-size: 3.2rem; } }
+@media (prefers-reduced-motion: reduce) { #toque.ensina .base u { animation: none; } }

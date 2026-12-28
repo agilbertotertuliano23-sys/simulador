@@ -1,0 +1,9 @@
+import { meio, FENDA } from '../../jogos/aviao/canion.js';
+import { limitar } from '../../nucleo/util.js';
+const dirigir = (j, tecla, faca) => { const v = j.voo, p = -v.pos.z, o = p > 2500 ? 45 : 85, y = 66 + 26 * limitar((p - 1500) / 1100, 0, 1), [e, d] = p + o < 2866 ? j.mundo.vao(p + o, v.pos.y) : [v.pos.x - 5, v.pos.x + 5], x = (Math.atan2((e + d) / 2 - v.pos.x, o) - v.psi) * 5, a = (y - v.pos.y) * 0.06; tecla('KeyA', x < -0.12); tecla('KeyD', x > 0.12); tecla('KeyW', a > 0.2); tecla('KeyS', a < -0.2); tecla('Space', faca && p > FENDA.entra - 70 && p < FENDA.sai + 20); };
+export default {
+  demonstracao: ({ j, rodar, ok }) => { j.comecar('demo'); rodar(75, () => !j.fim); ok(j.S.passou, 'piloto automático atravessa a fenda'); ok(!j.S.batidasDemo, `sem encostar na rocha (${j.S.batidasDemo || 0} quadros de contato, em p=${j.S.batidaEm ?? '-'})`); ok(j.S.margem > 0, `menor folga na fenda ${j.S.margem.toFixed(2)} m`); },
+  pessoa: ({ j, rodar, tecla, ok }) => { j.comecar('jogar'); rodar(120, () => { dirigir(j, tecla, true); return !j.S.passou; }); ok(j.S.passou, `só com teclas atravessa (quedas ${j.S.quedas}, folga ${j.S.margem.toFixed(2)} m)`); },
+  semGirar: ({ j, rodar, tecla, ok }) => { j.comecar('jogar'); rodar(60, () => { dirigir(j, tecla, false); return !(j.S.quedas && -j.voo.pos.z > 2600) && !j.S.passou; }); ok(!j.S.passou && j.S.quedas > 0, `de asas niveladas não passa (bateu em p=${j.S.batidaEm}, fenda em ${FENDA.entra})`); },
+  realista: ({ j, rodar, tecla, ok }) => { j.comecar('jogar'); tecla('KeyT'); rodar(0.05); tecla('KeyT', false); ok(j.voo.realista, 'T liga o voo realista'); const y0 = j.voo.pos.y; j.S.modo = 'intocavel'; rodar(3); ok(Math.abs(j.voo.pos.y - y0) < 25, `sem comando ele quase mantém altitude em 3 s (${(j.voo.pos.y - y0).toFixed(1)} m)`); tecla('KeyD'); rodar(0.35); tecla('KeyD', false); ok(j.voo.phi > 0.6, `D rola para a direita (${(j.voo.phi * 57.3).toFixed(0)}°)`); j.voo.realista = false; },
+};

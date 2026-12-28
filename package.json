@@ -1,0 +1,6 @@
+{
+  "name": "web-simuladores",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node tools/servidor.mjs", "foto": "node tools/foto.mjs", "robo": "node tools/robo.mjs" }
+}

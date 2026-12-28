@@ -1,0 +1,34 @@
+#hud { position: fixed; inset: 0; z-index: 3; pointer-events: none; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgb(0 0 0 / .85), 0 0 14px rgb(0 0 0 / .55); --m: clamp(.9rem, 2.4vw, 2rem); }
+[data-estado=menu] #hud, [data-estado=carga] #hud, [data-estado=fim] #hud, [data-estado=menu] #pausar, [data-estado=fim] #pausar, [data-estado=pausa] #pausar, [data-estado=carga] #pausar { display: none; }
+#hud > div { position: absolute; } #hud b { font-weight: 600; line-height: 1; } #hud small { font-size: .8rem; color: #e2e4e6; } #hud em, #hud u { font-style: normal; text-decoration: none; } #hud canvas { position: absolute; }
+.h-topo-e { left: var(--m); top: var(--m); display: grid; gap: .3rem; } .h-topo-e b { font-size: clamp(1.3rem, 2.4vw, 2rem); } .h-topo-e span { font-size: 1.05rem; }
+.h-topo-d { right: calc(var(--m) + 58px); top: var(--m); display: grid; gap: .3rem; justify-items: end; text-align: right; } .h-topo-d b { font-size: clamp(1.3rem, 2.4vw, 2rem); } .h-topo-d span { font-size: 1.05rem; } .h-topo-d .verde { color: var(--cor); }
+.h-baixo-d { right: var(--m); bottom: var(--m); text-align: right; } .h-baixo-d span { display: block; font-size: 1rem; } .h-baixo-d b { font-size: clamp(2.8rem, 6.4vw, 5rem); } .h-baixo-d > small { margin-left: .4rem; }
+.h-baixo-e { left: var(--m); bottom: var(--m); } .h-baixo-e b { font-size: clamp(1.7rem, 3.4vw, 2.7rem); margin: 0 .3rem; }
+.h-aviso { left: 50%; top: 21%; transform: translateX(-50%); width: min(90vw, 40rem); text-align: center; font-size: clamp(1.25rem, 2.6vw, 1.9rem); font-weight: 600; text-wrap: balance; }
+.h-ganho { left: 50%; top: 32%; transform: translateX(-50%); font-size: clamp(1.6rem, 3.6vw, 2.6rem); font-weight: 600; color: var(--cor); }
+.barra { display: block; width: 11rem; height: 6px; background: rgb(0 0 0 / .45); outline: 1px solid rgb(255 255 255 / .35); } .barra i { display: block; height: 100%; width: 100%; background: var(--cor); } .barra.larga { width: 13rem; height: 8px; margin-top: .35rem; }
+.h-horizonte { left: 50%; top: 50%; width: 190px; height: 2px; margin: -1px 0 0 -95px; } .h-horizonte i { display: block; height: 2px; background: linear-gradient(90deg, rgb(255 255 255 / .75) 0 26%, transparent 26% 74%, rgb(255 255 255 / .75) 74%); }
+.h-bussola { left: 50%; top: var(--m); width: min(34vw, 20rem); height: 34px; transform: translateX(-50%); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent); }
+.h-bussola::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 2px; height: 11px; margin-left: -1px; background: var(--cor); }
+.h-bussola i { position: absolute; left: calc(50% - 753.98px); width: 1884.96px; height: 34px; background: 0 0 / 376.991px 34px repeat-x url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='376.991' height='34'%3E%3Cg fill='%23fff' font-family='Bahnschrift,Segoe UI,sans-serif' font-size='14' font-weight='600' text-anchor='middle'%3E%3Ctext x='94.25' y='13'%3EL%3C/text%3E%3Ctext x='188.5' y='13'%3ES%3C/text%3E%3Ctext x='282.74' y='13'%3EO%3C/text%3E%3Ctext x='8' y='13'%3EN%3C/text%3E%3C/g%3E%3Cpath d='M1 22v8M32.4 25v5M63.8 25v5M94.25 22v8M125.7 25v5M157 25v5M188.5 22v8M220 25v5M251.3 25v5M282.7 22v8M314 25v5M345.6 25v5' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.h-mapa { left: var(--m); bottom: var(--m); width: clamp(110px, 15vw, 172px); height: auto; border-radius: 50%; }
+.h-casco { left: calc(var(--m) + clamp(110px, 15vw, 172px) + 1rem); bottom: calc(var(--m) + .4rem); } .h-casco .barra { width: 7.5rem; margin-top: .25rem; }
+:is([data-jogo=iate], [data-jogo=veleiro]) .h-baixo-e { left: calc(var(--m) + clamp(110px, 15vw, 172px) + 1rem); bottom: calc(var(--m) + .4rem); }
+.riscos { --n: 0; display: block; margin-left: auto; width: 8.4rem; height: 12px; background: repeating-linear-gradient(90deg, #fff 0 1.1rem, transparent 1.1rem 1.4rem); clip-path: inset(0 calc(100% - var(--n) * 1.4rem) 0 0); margin-block: .3rem; }
+.h-seta { left: 50%; top: calc(var(--m) + .2rem); transform: translateX(-50%); display: grid; justify-items: center; gap: .3rem; } .h-seta i { width: 34px; height: 34px; background: var(--cor); clip-path: polygon(50% 0, 92% 100%, 50% 76%, 8% 100%); filter: drop-shadow(0 1px 3px #000); } #hud .h-seta small { font-size: 1.05rem; color: #fff; }
+[data-elem='1'] { --cor: #3fe0c5; } [data-elem='2'] { --cor: #9fdcff; } [data-elem='3'] { --cor: #ff9a3c; } [data-elem='0'] { --cor: #e9e4f5; } .m-elem em { color: var(--cor); font-size: 1.5rem; font-weight: 600; }
+
+#pausar { position: fixed; z-index: 5; right: clamp(.9rem, 2.4vw, 2rem); top: clamp(.9rem, 2.4vw, 2rem); width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / .45); border-radius: 4px; background: rgb(0 0 0 / .35); font-weight: 600; cursor: pointer; } #pausar:hover { background: rgb(0 0 0 / .6); }
+#dica { position: fixed; z-index: 4; left: 50%; bottom: 16%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.6rem; width: min(94vw, 60rem); pointer-events: none; opacity: 0; text-shadow: 0 1px 3px #000, 0 0 12px #000; } #dica kbd { color: var(--cor); margin-right: .5rem; font-size: 1.05rem; } #dica.some { animation: dica 9s linear; } @keyframes dica { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+
+.duas small { display: block; margin-top: .55rem; }
+[data-fraca="1"] [data-h=bateria] { background: #ff5040; }
+[data-fraca="1"] [data-h=escudo] { background: #ff5040; }
+.escota { position: relative; } .escota u { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .5); } /* a marca branca é o ponto ideal da vela */
+.h-mira { left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 2px solid rgb(255 255 255 / .75); border-radius: 50%; } .h-mira::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--cor); border-radius: 50%; }
+[data-fraca="1"] [data-h=folego] { background: #ff5040; }
+.h-folhas { display: grid; justify-items: end; gap: .1rem; } .h-folhas b { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; } .h-folhas small { font-size: 1rem; }
+.h-folego { left: 50%; bottom: calc(var(--m) + 1.2rem); transform: translateX(-50%); }
+.h-feito { font-size: 1rem; color: var(--tinta); opacity: .9; } .h-feito:empty { display: none; }
+[data-jogo=enxerto] .h-ganho { text-shadow: 0 2px 10px rgb(0 0 0 / .55); white-space: nowrap; }
