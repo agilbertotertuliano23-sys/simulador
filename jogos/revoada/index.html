@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Revoada · Simuladores</title>
+<meta name="description" content="Corra, invista e corte o vento com o Tesourinha, em 3D, em pixels ou nos dois ao mesmo tempo.">
+<link rel="icon" href="../../img/icone.svg"><link rel="stylesheet" href="estilo.css">
+<meta name="theme-color" content="#1b1833"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script type="importmap">{ "imports": { "three": "../../vendor/three/three.module.min.js" } }</script>
+</head>
+<body data-estado="carregando">
+<canvas id="tela" aria-label="Tela do jogo"></canvas>
+<div id="hud" hidden>
+  <div class="vida"><div class="barra"><i id="h-vida"></i></div><div class="penas" id="h-penas"></div><div class="carga"><i id="h-carga"></i><span>Revoada</span></div>
+    <div class="golpes"><span id="h-rebote"><b>F</b> Rebote</span><span id="h-rajada"><b>R</b> Rajada</span></div></div>
+  <p id="h-objetivo" aria-live="polite"></p>
+  <p id="h-letreiro"></p>
+  <p id="h-combo"></p>
+  <div id="h-chefe" hidden><span>Dona Moenda</span><div class="barra"><i></i></div></div>
+</div>
+<nav id="vistas" aria-label="Vista">
+  <button type="button" data-vista="3d">3D</button><button type="button" data-vista="pixel">Pixels</button><button type="button" data-vista="dividido">Os dois</button>
+  <button type="button" id="b-tela" aria-label="Tela cheia" hidden></button><button type="button" id="b-som" aria-label="Som"></button><button type="button" id="b-pausa" aria-label="Pausar"></button>
+</nav>
+<div id="toque" hidden>
+  <div id="alavanca"><i></i></div>
+  <button type="button" class="t-golpe" data-toque="bater">Golpe</button><button type="button" class="t-investida" data-toque="investir">Investida<b id="t-conta"></b></button><button type="button" class="t-chamar" data-toque="chamar">Revoada</button><button type="button" class="t-rebote" data-toque="rebater">Rebote</button><button type="button" class="t-rajada" data-toque="rajada">Rajada</button>
+</div>
+<main id="painel">
+  <canvas id="titulo" width="1200" height="260" role="img" aria-label="Revoada"></canvas>
+  <h2 id="p-titulo"></h2>
+  <p id="p-texto">Carregando a fazenda</p>
+  <dl id="p-placar" hidden></dl>
+  <div id="p-botoes"></div>
+  <ul id="p-teclas" hidden><li><kbd>W A S D</kbd> correr</li><li><kbd>Espaço</kbd> investida</li><li><kbd>J</kbd> ou clique: golpe</li><li><kbd>F</kbd> rebote, na hora do ataque</li><li><kbd>R</kbd> rajada</li><li><kbd>E</kbd> revoada, com a barra cheia</li><li><kbd>Q</kbd> trocar a vista</li><li><kbd>P</kbd> pausa</li></ul>
+  <a id="p-voltar" href="../../" hidden>Todos os simuladores</a>
+</main>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module">
+import { montar } from './casca.js';
+montar(document).catch((e) => { console.error(e); document.getElementById('p-texto').textContent = 'Não consegui abrir o jogo. Este navegador precisa ter WebGL 2 ligado.'; document.getElementById('p-voltar').hidden = false; });
+</script>
+</body>
+</html>
