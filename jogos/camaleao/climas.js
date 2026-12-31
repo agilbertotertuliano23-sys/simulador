@@ -1,0 +1,11 @@
+// Os quatro climas da corrida. Tudo é número: a troca acontece quando a imagem está em malha.
+export const CLIMAS = [
+  { nome: 'Fim de tarde', piso: 1, sol: [-0.30, 0.13, -0.94], solCor: [1.0, 0.46, 0.24], zen: [0.32, 0.26, 0.52], hor: [1.05, 0.50, 0.36], nev: [0.74, 0.42, 0.40], dens: 0.00062, amb: [0.50, 0.36, 0.46], chao: [0.15, 0.11, 0.12], nuv: 0.64, nl: [1.25, 0.56, 0.50], ns: [0.50, 0.28, 0.46], molhado: 0, neve: 0, noite: 0, exp: 1.02, sat: 1.18, mar: [0.20, 0.12, 0.18] },
+  { nome: 'Neve', piso: 0.56, sol: [0.35, 0.62, -0.5], solCor: [0.13, 0.125, 0.115], zen: [0.44, 0.43, 0.41], hor: [0.53, 0.51, 0.475], nev: [0.52, 0.50, 0.465], dens: 0.0032, amb: [0.335, 0.335, 0.34], chao: [0.24, 0.24, 0.24], nuv: 0, nl: [0.8, 0.8, 0.8], ns: [0.7, 0.7, 0.7], molhado: 0.25, neve: 1, noite: 0, exp: 0.94, sat: 0.92, mar: [0.40, 0.42, 0.43] },
+  { nome: 'Noite de chuva', piso: 0.80, sol: [0.4, 0.55, -0.6], solCor: [0.012, 0.015, 0.026], zen: [0.0015, 0.002, 0.005], hor: [0.016, 0.013, 0.016], nev: [0.011, 0.010, 0.014], dens: 0.0013, amb: [0.010, 0.012, 0.020], chao: [0.004, 0.004, 0.006], nuv: 0.5, nl: [0.010, 0.010, 0.014], ns: [0.004, 0.004, 0.007], molhado: 1, neve: 0, noite: 1, exp: 1.18, sat: 1.12, mar: [0.004, 0.005, 0.009] },
+  { nome: 'Dia de sol', piso: 1.04, sol: [0.52, 0.66, -0.42], solCor: [1.0, 0.94, 0.84], zen: [0.045, 0.19, 0.62], hor: [0.40, 0.64, 0.92], nev: [0.44, 0.63, 0.86], dens: 0.00022, amb: [0.32, 0.46, 0.70], chao: [0.22, 0.21, 0.19], nuv: 0.44, nl: [1.0, 1.0, 1.0], ns: [0.55, 0.63, 0.74], molhado: 0, neve: 0, noite: 0, exp: 0.98, sat: 1.18, mar: [0.03, 0.16, 0.22] },
+];
+export function aplicarClima(i, amb, luz, uMar, fx) {
+  const c = CLIMAS[i], p = (u, a) => u.value.setRGB(...a); amb.uSolDir.value.set(...c.sol).normalize(); p(amb.uSolCor, c.solCor); p(amb.uZenite, c.zen); p(amb.uHorizonte, c.hor); p(amb.uNevoaCor, c.nev); amb.uNevoaDens.value = c.dens; p(amb.uAmbCeu, c.amb); p(amb.uAmbChao, c.chao);
+  amb.uNuvens.value = c.nuv; p(amb.uNuvemLuz, c.nl); p(amb.uNuvemSombra, c.ns); luz.uMolhado.value = c.molhado; luz.uNeveQ.value = c.neve; luz.uNoite.value = c.noite; p(uMar.uMarCor, c.mar); fx.u.uExp.value = c.exp; fx.u.uSat.value = c.sat; return c;
+}

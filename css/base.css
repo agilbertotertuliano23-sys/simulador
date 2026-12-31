@@ -1,5 +1,5 @@
 :root { color-scheme: dark; --cor: #ff5a3c; --tinta: #f3f1ec; --fraca: #c3c4c6; --fundo: #0b0d10; --letra: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Segoe UI', sans-serif; }
-[data-jogo=aviao] { --cor: #ff6a4a; } [data-jogo=manta] { --cor: #3fe0c5; } [data-jogo=iate] { --cor: #f0b64a; } [data-jogo=drone] { --cor: #c79bff; } [data-jogo=veleiro] { --cor: #ff9a4a; } [data-jogo=orbita] { --cor: #ff9a3c; } [data-jogo=submarino] { --cor: #ffd24a; } [data-jogo=haras] { --cor: #ffbe5c; } [data-jogo=enxerto] { --cor: #a6ef5a; }
+[data-jogo=aviao] { --cor: #ff6a4a; } [data-jogo=manta] { --cor: #3fe0c5; } [data-jogo=iate] { --cor: #f0b64a; } [data-jogo=drone] { --cor: #c79bff; } [data-jogo=veleiro] { --cor: #ff9a4a; } [data-jogo=orbita] { --cor: #ff9a3c; } [data-jogo=submarino] { --cor: #ffd24a; } [data-jogo=haras] { --cor: #ffbe5c; } [data-jogo=enxerto] { --cor: #a6ef5a; } [data-jogo=camaleao] { --cor: #58c4ff; } [data-jogo=maraberto] { --cor: #5fe6d2; } [data-jogo=rota1912] { --cor: #ffb765; } [data-jogo=temporal] { --cor: #ffc34d; } [data-jogo=dragao] { --cor: #ff8b4a; } [data-jogo=mare] { --cor: #9fd8ff; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; background: var(--fundo); color: var(--tinta); font: 400 16px/1.45 var(--letra); -webkit-text-size-adjust: 100%; }
 button, a { font: inherit; color: inherit; }

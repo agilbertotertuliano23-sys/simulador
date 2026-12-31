@@ -5,10 +5,10 @@ import { GLSL_AMB } from './ambiente.js';
 const ONDAS = [[1, 0.25, 62, 1], [0.7, -0.7, 34, 0.55], [-0.35, 0.95, 19, 0.32], [0.95, 0.6, 11, 0.18]]; // dir x, z, comprimento, amplitude relativa
 
 export class Mar {
-  /** tamanho em metros até o horizonte; op: {altura, cor, corRasa, extraVert, extraFrag, uniforms} */
-  constructor(amb, { altura = 0.5, funda = 0x02242b, rasa = 0x0f8a80, aneis = 150, setores = 144, primeiro = 1.1, razao = 1.052, uniforms = {}, glsl = 'vec3 marExtra(vec3 c,vec3 p,vec3 n,vec3 V,float D){ return c; }', aspereza = 1, nuvens = true } = {}) {
+  /** op: { altura, funda, rasa, uniforms, glsl (marExtra no pixel), ondas (as quatro), onda (marOnda no vértice) } */
+  constructor(amb, { altura = 0.5, funda = 0x02242b, rasa = 0x0f8a80, aneis = 150, setores = 144, primeiro = 1.1, razao = 1.052, uniforms = {}, glsl = 'vec3 marExtra(vec3 c,vec3 p,vec3 n,vec3 V,float D){ return c; }', aspereza = 1, nuvens = true, ondas = ONDAS, onda = 'void marOnda(vec2 b,inout vec3 p,inout vec3 n,inout float cr){}' } = {}) {
     this.altura = altura; this.t = 0;
-    this.ondas = ONDAS.map(([x, z, L, a]) => { const m = Math.hypot(x, z), k = 2 * Math.PI / L; return { x: x / m, z: z / m, k, w: Math.sqrt(9.81 * k), a }; });
+    this.ondas = ondas.map(([x, z, L, a]) => { const m = Math.hypot(x, z), k = 2 * Math.PI / L; return { x: x / m, z: z / m, k, w: Math.sqrt(9.81 * k), a }; });
     const pos = [], idx = [], A = setores;
     for (let i = 0; i <= aneis; i++) { const r = i ? primeiro * (razao ** i - 1) / (razao - 1) : 0; for (let j = 0; j <= A; j++) { const a = j / A * Math.PI * 2; pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); } }
     for (let i = 0; i < aneis; i++) for (let j = 0; j < A; j++) { const a = i * (A + 1) + j, b = a + 1, c = a + A + 1; idx.push(a, b, c, b, c + 1, c); }
@@ -17,10 +17,11 @@ export class Mar {
     this.u = { ...amb, uCentro: { value: new T.Vector2() }, uOnda: { value: vet }, uAmp: { value: am }, uAlt: { value: altura }, uFunda: { value: new T.Color(funda) }, uRasa: { value: new T.Color(rasa) }, uAsp: { value: aspereza }, ...uniforms };
     this.obj = new T.Mesh(g, new T.ShaderMaterial({ uniforms: this.u, side: T.DoubleSide,
       vertexShader: /* glsl */`uniform vec2 uCentro; uniform vec4 uOnda[4]; uniform vec4 uAmp; uniform float uAlt,uTempo; varying vec3 vP; varying vec3 vN; varying float vCr;
+        ${onda}
         void main(){ vec2 b=position.xz+uCentro; float D=length(position.xz); vec3 p=vec3(b.x,0.,b.y); vec3 n=vec3(0.,1.,0.); float cr=0.;
           for(int i=0;i<4;i++){ vec4 o=uOnda[i]; float f=smoothstep(26./o.z*6.,4./o.z*6.,D*.25); float a=uAmp[i]*uAlt*f; float t=dot(o.xy,b)*o.z-o.w*uTempo; float s=sin(t),c=cos(t);
             p.y+=a*s; p.xz+=o.xy*c*a*.75; n.xz-=o.xy*o.z*a*c; n.y-=o.z*a*s*.75; cr+=s*uAmp[i]; }
-          vP=p; vN=n; vCr=cr; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
+          marOnda(b,p,n,cr); vP=p; vN=n; vCr=cr; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
       fragmentShader: GLSL_AMB + /* glsl */`uniform vec3 uFunda,uRasa; uniform float uAsp,uAlt; varying vec3 vP,vN; varying float vCr;
         ${glsl}
         void main(){ vec3 V=cameraPosition-vP; float D=length(V); V/=D; vec2 p=vP.xz; float t=uTempo;

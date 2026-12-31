@@ -22,9 +22,10 @@ vec4 corNuvem(vec3 d){ if(d.y<.015||uNuvens<=0.) return vec4(0.);
   float lim=1.-uNuvens, a=smoothstep(lim,lim+.17,n)*smoothstep(.015,.11,d.y);
   float luz=clamp(.62+(n-n2)*4.5-(n-lim)*.9,0.,1.); float m=max(dot(d,uSolDir),0.);
   return vec4(mix(uNuvemSombra,uNuvemLuz,luz)+uSolCor*pow(m,10.)*.25*(1.-a*.6),a); }
+uniform float uClarao; // bruma acesa em volta do sol (0 = nenhuma)
 vec3 nevoa(vec3 cor,vec3 p){ vec3 v=p-cameraPosition; float D=length(v); float alt=exp(-max(min(p.y,cameraPosition.y),0.)/uNevoaAlt);
-  float a=1.-exp(-pow(D*uNevoaDens*alt,1.35)); vec3 d=v/max(D,.001); float m=max(dot(d,uSolDir),0.);
-  return mix(cor,uNevoaCor+uSolCor*(pow(m,6.)*.09+pow(m,40.)*.10),a); }
+  float a=1.-exp(-pow(D*uNevoaDens*alt,1.35)); vec3 d=v/max(D,.001); float m=max(dot(d,uSolDir),0.); float g=uClarao*pow(m,5.); a=max(a,min(g*(1.-exp(-D*.0045)),.94));
+  return mix(cor,uNevoaCor+uSolCor*(pow(m,6.)*.09+pow(m,40.)*.10+g*.55),a); }
 `;
 
 /** Cúpula do céu com nuvens, sempre em volta da câmera. */

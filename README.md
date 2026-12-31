@@ -1,6 +1,6 @@
 # Simuladores
 
-Nove jogos 3D no navegador, em Three.js puro: **MANTA**, **A Fenda**, **Baía Azul**, **Por Dentro**, **Enseada** (veleiro), **Cinturão** (nave no espaço), **Abissal** (submarino), **Galope** (cavalo) e **Enxerto** (tiro ao alvo com um rifle de plantas).
+Treze jogos 3D no navegador, em Three.js puro: **41° Norte** (caça de pouso vertical e o Titanic), **Camaleão** (corrida em que o carro se transforma), **Dragão** (voo), **Temporal** (barco na tempestade), **MANTA**, **A Fenda**, **Baía Azul**, **Por Dentro**, **Enseada** (veleiro), **Cinturão** (nave no espaço), **Abissal** (submarino), **Galope** (cavalo) e **Enxerto** (tiro ao alvo com um rifle de plantas).
 
 **Jogar:** dois cliques em `Jogar.bat` (precisa do Node instalado). Ele sobe o servidor e abre http://localhost:18950/.
 Teclado, controle de videogame ou toque. `P` pausa, `R` recomeça, `M` corta o som. No Enxerto, que usa também o mouse, `R` planta outra muda e `Backspace` recomeça. Na luneta, `Z` ou a roda do mouse troca 4x e 8x e `Shift` prende o fôlego.

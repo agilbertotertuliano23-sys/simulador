@@ -1,0 +1,10 @@
+// Radar: a rota do navio, o gelo e os sinalizadores em volta do caça.
+export function mapa(x, d, w, h) {
+  const R = w / 2, alc = d.longe ? 5200 : 1500, e = R / alc, cy = h * 0.6; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.save(); x.beginPath(); x.arc(R, R, R - 2, 0, 7); x.fillStyle = 'rgba(8,16,28,.80)'; x.fill(); x.clip(); x.translate(R, cy); x.rotate(-d.psi); const em = (a, b) => [(a - d.x) * e, (b - d.z) * e];
+  x.strokeStyle = 'rgba(140,175,215,.28)'; x.lineWidth = 1; for (const r of [0.33, 0.66, 1]) { x.beginPath(); x.arc(0, 0, R * r, 0, 7); x.stroke(); }
+  x.setLineDash([6, 5]); x.strokeStyle = 'rgba(255,215,150,.75)'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(...em(d.navio.x, d.navio.z)); x.lineTo(...em(0, d.navio.z - 420)); x.lineTo(...em(0, -4300)); x.stroke(); x.setLineDash([]);
+  for (const b of d.gelo) { if (!b.rota && d.longe) continue; const [a, c] = em(b.x, b.z); x.beginPath(); x.arc(a, c, Math.max(b.rota ? 4.5 : 2, b.r * e), 0, 7); x.fillStyle = b.rota ? (b.visto >= 1 ? '#ffb765' : '#ffffff') : 'rgba(170,200,225,.55)'; x.fill(); if (b.rota && b.visto < 1) { const agora = d.navio.z - b.z < d.vista; x.strokeStyle = agora ? '#ff5a4a' : 'rgba(255,255,255,.45)'; x.lineWidth = agora ? 2.4 : 1.2; x.beginPath(); x.arc(a, c, Math.max(8, b.r * e + 4), 0, 7); x.stroke(); } }
+  { const [a, c] = em(d.navio.x, d.navio.z); x.save(); x.translate(a, c); x.rotate(d.navio.psi); const L = Math.max(9, 134 * e), l = Math.max(3, 14 * e); x.beginPath(); x.moveTo(0, -L); x.quadraticCurveTo(l, -L * 0.6, l, 0); x.lineTo(l, L * 0.8); x.quadraticCurveTo(0, L * 1.05, -l, L * 0.8); x.lineTo(-l, 0); x.quadraticCurveTo(-l, -L * 0.6, 0, -L); x.fillStyle = '#ffd9a0'; x.fill(); x.restore(); }
+  for (const s of d.sinais) { const [a, c] = em(s.x, s.z); x.beginPath(); x.arc(a, c, 3, 0, 7); x.fillStyle = '#ff8a3c'; x.fill(); } x.restore();
+  x.beginPath(); x.moveTo(R, cy - 10); x.lineTo(R + 8, cy + 8); x.lineTo(R, cy + 3); x.lineTo(R - 8, cy + 8); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.beginPath(); x.arc(R, R, R - 2, 0, 7); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2; x.stroke();
+}
