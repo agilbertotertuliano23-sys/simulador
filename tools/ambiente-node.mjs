@@ -19,7 +19,7 @@ globalThis.__novaTela = (w, h) => createCanvas(w, h);
 /** Arquivos (modelos e fotos) lidos do disco: os endereços relativos valem a partir de jogos/<id>/, como na página. */
 export async function lerDoDisco(id) {
   const T = await import(tres), { resolveObjectURL } = await import('node:buffer'), aqui = path.join(RAIZ, 'jogos', id);
-  const dados = async (url) => (String(url).startsWith('blob:') ? Buffer.from(await resolveObjectURL(url).arrayBuffer()) : fs.promises.readFile(path.resolve(aqui, decodeURIComponent(String(url).split('?')[0]))));
+  const dados = async (url) => (String(url).startsWith('data:') ? Buffer.from(String(url).split(',')[1], 'base64') : String(url).startsWith('blob:') ? Buffer.from(await resolveObjectURL(url).arrayBuffer()) : fs.promises.readFile(path.resolve(aqui, decodeURIComponent(String(url).split('?')[0]))));
   const fila = (carregador, url, pronto, falha, ler) => { const g = carregador.manager, u = g.resolveURL((carregador.path || '') + url); g.itemStart(u); ler(u).then((r) => { pronto?.(r); g.itemEnd(u); }, (e) => { console.error('não abriu', u, e.message); falha?.(e); g.itemError(u); g.itemEnd(u); }); };
   T.ImageLoader.prototype.load = function (url, pronto, _, falha) { const vaga = createCanvas(1, 1); fila(this, url, pronto, falha, async (u) => { const im = await loadImage(await dados(u)), c = createCanvas(im.width, im.height); c.getContext('2d').drawImage(im, 0, 0); return c; }); return vaga; };
   T.FileLoader.prototype.load = function (url, pronto, _, falha) { fila(this, url, pronto, falha, async (u) => { const b = await dados(u); return this.responseType === 'arraybuffer' ? b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) : this.responseType === 'json' ? JSON.parse(b) : b.toString('utf8'); }); };

@@ -5,7 +5,7 @@ import { ALTA, BAIXA, caminho, criarMapa, FOGO, PEROLAS, VOLTA } from './mapa.js
 import { Onda } from './onda.js';
 import { Piloto } from './piloto.js';
 import { Serpentes } from './serpentes.js';
-import { folha, Tela } from './tela.js';
+import { folha, IMAGEM, Tela } from './tela.js';
 import toque from './toque.js';
 import { Vida } from './vida.js';
 
@@ -14,7 +14,7 @@ export const SUBIDA = 300, COBRE = 1.35, BASTA = 5;
 const HORA = tabela([[0, 1.02, 1.00, 0.95], [0.42, 1.07, 0.93, 0.78], [0.66, 0.94, 0.67, 0.58], [0.84, 0.58, 0.53, 0.70], [1, 0.40, 0.47, 0.72]]);
 
 async function criar({ app, entrada, som }) {
-  const mapa = criarMapa(), onda = new Onda(app.r, mapa), tela = new Tela(app, mapa, onda, await new T.TextureLoader().loadAsync('folha.png')), serp = new Serpentes(tela.u, mapa), vida = new Vida(mapa), pil = new Piloto(); tela.cena.add(serp.malha);
+  const mapa = criarMapa(), onda = new Onda(app.r, mapa), tela = new Tela(app, mapa, onda, await new T.TextureLoader().loadAsync(IMAGEM)), serp = new Serpentes(tela.u, mapa), vida = new Vida(mapa), pil = new Piloto(); tela.cena.add(serp.malha);
   const jog = { x: 512, y: 112, vx: 0, vy: 0, a: 1.57, fase: 0, soma: 0, lado: 1, anda: false, arremesso: 0, recuo: { x: 0, y: 0 } }, S = {}, cam = { x: 512, y: 130 }; let eventos = [], pedra = null;
   const nivelEm = (t) => (S.modo === 'livre' ? 0.22 + 0.20 * Math.sin(t * 0.05) : mistura(BAIXA, ALTA, limitar(t / SUBIDA, 0, 1))), fundura = (x, y) => S.nivel - mapa.altura(x, y);
   function comecar(modo) {

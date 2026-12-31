@@ -1,10 +1,10 @@
 // A imagem: tudo é desenhado numa tela pequena, de pixels grandes, e ampliado no final com a luz da hora do dia.
 import * as T from 'three';
 import { passe } from '../../nucleo/passe.js';
-import folha from './folha.js';
+import folha, { IMAGEM } from './folha.js';
 import { GLSL_ONDA } from './onda.js';
 
-export { folha };
+export { folha, IMAGEM };
 const COMUM = /* glsl */`precision highp float; uniform vec2 uOrigem,uTam; uniform float uT,uNivel; uniform sampler2D uAlt,uCampo;
 float acaso(vec2 p){ p=mod(p,739.); return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.547); }
 float alto(vec2 p){ return texture2D(uAlt,p/1024.).r; }
