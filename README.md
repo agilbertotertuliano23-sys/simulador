@@ -1,6 +1,6 @@
 # Simuladores
 
-Treze jogos 3D no navegador, em Three.js puro: **41° Norte** (caça de pouso vertical e o Titanic), **Camaleão** (corrida em que o carro se transforma), **Dragão** (voo), **Temporal** (barco na tempestade), **MANTA**, **A Fenda**, **Baía Azul**, **Por Dentro**, **Enseada** (veleiro), **Cinturão** (nave no espaço), **Abissal** (submarino), **Galope** (cavalo) e **Enxerto** (tiro ao alvo com um rifle de plantas).
+Quatorze jogos 3D no navegador, em Three.js puro: **Mar Aberto** (abrir o mar com as mãos), **41° Norte** (caça de pouso vertical e o Titanic), **Camaleão** (corrida em que o carro se transforma), **Dragão** (voo), **Temporal** (barco na tempestade), **MANTA**, **A Fenda**, **Baía Azul**, **Por Dentro**, **Enseada** (veleiro), **Cinturão** (nave no espaço), **Abissal** (submarino), **Galope** (cavalo) e **Enxerto** (tiro ao alvo com um rifle de plantas).
 
 **Jogar:** dois cliques em `Jogar.bat` (precisa do Node instalado). Ele sobe o servidor e abre http://localhost:18950/.
 Teclado, controle de videogame ou toque. `P` pausa, `R` recomeça, `M` corta o som. No Enxerto, que usa também o mouse, `R` planta outra muda e `Backspace` recomeça. Na luneta, `Z` ou a roda do mouse troca 4x e 8x e `Shift` prende o fôlego.
@@ -17,3 +17,5 @@ Teclado, controle de videogame ou toque. `P` pausa, `R` recomeça, `M` corta o s
     node tools/celular.mjs manta foto    joga com os dedos, procura sobreposição em 16 telas e desenha a prévia em tools/saida
     node tools/foto.mjs manta 5,20 1280    fotos da demonstração em tools/saida
     node tools/veiculo.mjs iate            o veículo de perto, em vários ângulos
+
+**Créditos:** a forma das mãos do Mar Aberto vem do modelo de [FreeRoam TV Brasil](https://sketchfab.com/freeroamtvbrasil) no Sketchfab (licença Free Standard).

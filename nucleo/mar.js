@@ -28,7 +28,7 @@ export class Mar {
           vec2 r1=texture2D(uRelevo,p*.021+vec2(t*.010,t*.006)).xy*2.-1., r2=texture2D(uRelevo,p*.057+vec2(-t*.018,t*.012)).xy*2.-1., r3=texture2D(uRelevo,p*.19+vec2(t*.04,-t*.03)).xy*2.-1.;
           float lod=1./(1.+D*.0035); vec2 r=(r1*.55+r2*.42*lod+r3*.35*lod*lod)*uAsp*(.35+.65*lod);
           vec3 n=normalize(vN+vec3(r.x,0.,r.y)*.50); bool baixo=!gl_FrontFacing;
-          if(baixo){ // superfície vista de dentro da água: janela de Snell
+          if(baixo){ ${glsl.includes('void marCorte') ? 'marCorte(vP);' : ''} // superfície vista de dentro da água: janela de Snell
             vec3 q=-V; float j=smoothstep(.55,.82,q.y+r.x*.25); vec3 c=mix(uRasa*.42,corCeu(normalize(vec3(q.x,abs(q.y),q.z)))*.9+uSolCor*pow(max(dot(q,uSolDir)+r.y*.12,0.),24.)*2.5,j); gl_FragColor=vec4(nevoa(c,vP),1.); return; }
           float nv=max(dot(n,V),0.02), fr=.022+.978*pow(1.-nv,5.); fr*=mix(.92,.50,smoothstep(150.,2500.,D));
           vec3 R=reflect(-V,n); R.y=abs(R.y)+.02; vec3 ref=corCeu(R); ${nuvens ? 'vec4 nu=corNuvem(normalize(R+vec3(0.,.08,0.))); ref=mix(ref,nu.rgb,nu.a*.7);' : ''}
